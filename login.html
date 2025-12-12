@@ -1,0 +1,89 @@
+<?php session_start(); ?>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جسر - تسجيل الدخول</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>جسر</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="graduates.html">الخريجين ومهامهم</a></li>
+                <li><a href="students.html">الطلاب الحاليين</a></li>
+                <li><a href="ask-graduate.html">اسأل خريج</a></li>
+                <li><a href="evaluate.html">تقييم المنصة</a></li>
+                <li><a href="login.html">تسجيل الدخول</a></li>
+                <li><a href="register.html">إنشاء حساب</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <img src="students.jpg" alt="تسجيل الدخول">
+            <div class="overlay">
+                <h2>تسجيل الدخول</h2>
+                <p>ادخل بياناتك للوصول إلى حسابك في منصة جسر. إذا لم يكن لديك حساب، يمكنك إنشاء واحد جديد.</p>
+            </div>
+        </section>
+        <section>
+            <?php if (isset($_GET['error'])): ?>
+                <div style="background: rgba(255, 51, 102, 0.2); color: var(--error-color); padding: 1rem; border-radius: var(--border-radius-sm); margin-bottom: 1rem; border: 1px solid var(--error-color);">
+                    <?php 
+                    if ($_GET['error'] == 'password') echo 'كلمة المرور غير صحيحة';
+                    elseif ($_GET['error'] == 'email') echo 'البريد الإلكتروني غير موجود';
+                    else echo 'حدث خطأ أثناء تسجيل الدخول';
+                    ?>
+                </div>
+            <?php endif; ?>
+            <form action="login.php" method="post">
+                <label for="email">البريد الإلكتروني:</label>
+                <input type="email" id="email" name="email" required placeholder="example@email.com">
+                <label for="password">كلمة المرور:</label>
+                <input type="password" id="password" name="password" required placeholder="أدخل كلمة المرور">
+                <small style="color: var(--text-muted); display: block; margin-bottom: 1rem;">ملاحظة: كلمة المرور الافتراضية للبيانات التجريبية هي "password"</small>
+                <input type="submit" value="دخول">
+            </form>
+        </section>
+        <section>
+            <p>نسيت كلمة المرور؟ <a href="#">استعادة الحساب</a></p>
+            <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+        </section>
+        <section>
+            <h3>لماذا تسجيل الدخول؟</h3>
+            <div class="grid">
+                <div class="card">
+                    <i class="fas fa-question-circle fa-2x" style="color: #00d4ff;"></i>
+                    <p>الوصول إلى الأسئلة والإجابات الشخصية</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-comments fa-2x" style="color: #8a2be2;"></i>
+                    <p>المشاركة في المنتديات والنقاشات</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-bell fa-2x" style="color: #667eea;"></i>
+                    <p>تلقي إشعارات بالأنشطة الجديدة</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        //تحميل محتوى PHP باستخدام fatch
+        fatch('login.php')
+        .then(Response => Response.text())
+        .then(data => {
+            document.getElementById('php-login').innerHTML = data;
+        })
+    </script>
+    <footer>
+        <p>&copy; 2024 جسر. جميع الحقوق محفوظة.</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+            منصة جسر - ربط الخريجين بالطلاب لبناء مستقبل أفضل
+        </p>
+    </footer>
+</body>
+</html>

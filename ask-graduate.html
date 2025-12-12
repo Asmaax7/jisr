@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جسر - اسأل خريج</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>جسر</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="graduates.html">الخريجين ومهامهم</a></li>
+                <li><a href="students.html">الطلاب الحاليين</a></li>
+                <li><a href="ask-graduate.html">اسأل خريج</a></li>
+                <li><a href="evaluate.html">تقييم المنصة</a></li>
+                <li><a href="login.html">تسجيل الدخول</a></li>
+                <li><a href="register.html">إنشاء حساب</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <img src="questions.jpg" alt="الأسئلة والإجابات">
+            <div class="overlay">
+                <h2>اسأل خريج</h2>
+                <p>اطرح أسئلتك على الخريجين وستحصل على إجابات من خبراء في مجالاتهم</p>
+            </div>
+        </section>
+        <section>
+            <h3>كيفية طرح السؤال</h3>
+            <p>للحصول على إجابة مفيدة، اتبع هذه النصائح البسيطة:</p>
+            <div class="grid">
+                <div class="card">
+                    <i class="fas fa-edit fa-2x" style="color: var(--primary-color);"></i>
+                    <h4>اكتب بوضوح</h4>
+                    <p>اكتب سؤالك بوضوح ودون تعقيد لتسهيل فهم الخريجين.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-tags fa-2x" style="color: var(--secondary-color);"></i>
+                    <h4>حدد التخصص</h4>
+                    <p>اختر التصنيف المناسب ليصل سؤالك إلى الخريجين المناسبين.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-smile fa-2x" style="color: var(--accent-color);"></i>
+                    <h4>كن مهذباً</h4>
+                    <p>استخدم لغة مهذبة واحترامية في طرح أسئلتك.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-info-circle fa-2x" style="color: #764ba2;"></i>
+                    <h4>أضف تفاصيل</h4>
+                    <p>شارك معلومات إضافية تساعد الخريجين في تقديم إجابة أفضل.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h3>اطرح سؤالك الآن</h3>
+            <?php session_start(); if (isset($_GET['success'])): ?>
+                <div style="background: rgba(0, 255, 136, 0.2); color: var(--success-color); padding: 1rem; border-radius: var(--border-radius-sm); margin-bottom: 1rem; border: 1px solid var(--success-color);">
+                    تم إرسال سؤالك بنجاح! سيتم الرد عليه قريباً.
+                </div>
+            <?php endif; ?>
+            <?php if (isset($_GET['error'])): ?>
+                <div style="background: rgba(255, 51, 102, 0.2); color: var(--error-color); padding: 1rem; border-radius: var(--border-radius-sm); margin-bottom: 1rem; border: 1px solid var(--error-color);">
+                    <?php 
+                    if ($_GET['error'] == 'permission') echo 'فقط الطلاب يمكنهم طرح الأسئلة. يرجى تسجيل الدخول كطالب.';
+                    else echo 'حدث خطأ أثناء إرسال السؤال. يرجى المحاولة مرة أخرى.';
+                    ?>
+                </div>
+            <?php endif; ?>
+            <form action="questions.php" method="post">
+                <label for="category">التصنيف:</label>
+                <select id="category" name="category" required>
+                    <option value="academic">أكاديمي</option>
+                    <option value="career">مهني</option>
+                    <option value="personal">شخصي</option>
+                    <option value="general">عام</option>
+                </select>
+                <label for="question">السؤال:</label>
+                <textarea id="question" name="question" rows="5" required placeholder="اكتب سؤالك هنا..."></textarea>
+                <input type="submit" value="اطرح السؤال">
+            </form>
+        </section>
+        <section>
+            <h3>أسئلة شائعة</h3>
+            <p>تصفح الأسئلة الأكثر شيوعاً والإجابات عليها.</p>
+            <div class="faq">
+                <details>
+                    <summary>كيف أختار تخصصي الجامعي؟</summary>
+                    <p>ابدأ بفهم اهتماماتك ومهاراتك الحقيقية. جرب دورات قصيرة في مجالات مختلفة، واستشر الخريجين في تلك المجالات. تذكر أن التخصص ليس حكماً مدى الحياة - يمكنك تغييره لاحقاً.</p>
+                </details>
+                <details>
+                    <summary>ما هي المهارات المطلوبة في سوق العمل؟</summary>
+                    <p>المهارات التقنية مهمة، لكن مهارات التواصل، حل المشكلات، والعمل الجماعي هي الأساسيات. تعلم لغات البرمجة، وطور مهاراتك في التواصل والقيادة.</p>
+                </details>
+                <details>
+                    <summary>كيف أتعامل مع الضغط الدراسي؟</summary>
+                    <p>نظّم وقتك باستخدام جدول زمني، خذ فترات راحة منتظمة، مارس الرياضة، وتحدث مع أصدقائك أو متخصصين إذا شعرت بالإرهاق الشديد.</p>
+                </details>
+                <details>
+                    <summary>هل يمكنني تغيير تخصصي بعد السنة الأولى؟</summary>
+                    <p>نعم، في معظم الجامعات يمكنك تغيير تخصصك خلال السنوات الأولى. استشر مستشارك الأكاديمي لمعرفة الإجراءات المطلوبة.</p>
+                </details>
+                <details>
+                    <summary>كيف أبني شبكة مهنية قوية؟</summary>
+                    <p>ابدأ بالمشاركة في الأنشطة الجامعية، احضر المؤتمرات، واستخدم منصات مثل LinkedIn. جسر يوفر فرصة رائعة لبناء هذه الشبكة.</p>
+                </details>
+            </div>
+        </section>
+        <section>
+            <h3>أسئلة حديثة</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>فرص العمل في مجال الذكاء الاصطناعي</h4>
+                    <p>س: هل مجال الذكاء الاصطناعي مشبع في السوق المصري؟</p>
+                    <small>أجاب: أحمد محمد - مهندس برمجيات</small>
+                </div>
+                <div class="card">
+                    <h4>التدريب العملي في الطب</h4>
+                    <p>س: كيف أحصل على فرص تدريب جيدة في المستشفيات؟</p>
+                    <small>أجابت: فاطمة علي - طبيبة</small>
+                </div>
+                <div class="card">
+                    <h4>ريادة الأعمال للشباب</h4>
+                    <p>س: ما هي النصائح للبدء في مشروع صغير أثناء الدراسة؟</p>
+                    <small>أجاب: علي حسن - مستشار أعمال</small>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h3>إحصائيات الأسئلة</h3>
+            <div class="stats">
+                <div class="stat">
+                    <h3>15000+</h3>
+                    <p>سؤال تم الإجابة عليه</p>
+                </div>
+                <div class="stat">
+                    <h3>2.5</h3>
+                    <p>متوسط الإجابة بالساعات</p>
+                </div>
+                <div class="stat">
+                    <h3>94%</h3>
+                    <p>رضا المستخدمين عن الإجابات</p>
+                </div>
+                <div class="stat">
+                    <h3>50+</h3>
+                    <p>خريج نشط في الإجابة</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+         //تحميل محتوى PHP باستخدام fatch
+        fatch('ask-graduate.php')
+        .then(Response => Response.text())
+        .then(data => {
+            document.getElementById('php-ask-graduate').innerHTML = data;
+        })
+    </script>
+    <footer>
+        <p>&copy; 2024 جسر. جميع الحقوق محفوظة.</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+            منصة جسر - ربط الخريجين بالطلاب لبناء مستقبل أفضل
+        </p>
+    </footer>
+</body>
+</html>
